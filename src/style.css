@@ -1,0 +1,143 @@
+@import 'tailwindcss';
+
+/*
+  Orbit's palette comes from the Stitch & Tan reference: warm paper, cream
+  surfaces, tan metadata and one restrained leather-ochre accent. Dark mode is a
+  warm charcoal rather than a neutral grey, so the app keeps the same feel.
+*/
+@theme {
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  --font-script: 'Caveat', 'Segoe Print', cursive;
+  --font-hand: 'Gochi Hand', 'Comic Sans MS', cursive;
+
+  --color-paper: #faf9f4;
+  --color-cream: #f6f1e6;
+  --color-cream-deep: #efe7d6;
+  --color-tan: #f6e6d2;
+  --color-tan-soft: #f4e3cc;
+  --color-tan-text: #8a5220;
+  --color-ink: #2b2f36;
+  --color-ink-strong: #141414;
+  --color-muted: #5d626c;
+  --color-line: #ebe7dc;
+  --color-line-strong: #d8d2c1;
+  --color-accent: #8a4b25;
+  --color-accent-deep: #74391a;
+  --color-accent-soft: #f3e7dc;
+  --color-on-accent: #fffdf7;
+  --color-positive: #2f5a3c;
+  --color-positive-soft: #e9efe4;
+  --color-danger: #6e1f24;
+  --color-danger-soft: #f7e9e4;
+  --color-warning: #8a5220;
+  --color-warning-soft: #f6e6d2;
+
+  --shadow-pill: 0 1px 0 rgba(20, 20, 20, 0.03),
+    0 10px 24px -12px rgba(20, 20, 20, 0.22);
+  --shadow-card: 0 1px 0 rgba(20, 20, 20, 0.03),
+    0 24px 48px -34px rgba(20, 20, 20, 0.4);
+  --shadow-sheet: 0 -24px 64px -32px rgba(20, 20, 20, 0.45);
+}
+
+[data-theme='dark'] {
+  --color-paper: #141310;
+  --color-cream: #1c1a15;
+  --color-cream-deep: #24211a;
+  --color-tan: #2a241b;
+  --color-tan-soft: #33291d;
+  --color-tan-text: #e0b98c;
+  --color-ink: #f2ede1;
+  --color-ink-strong: #fffdf7;
+  --color-muted: #a29c8e;
+  --color-line: #2a271f;
+  --color-line-strong: #3b362b;
+  --color-accent: #d08a54;
+  --color-accent-deep: #e09e6b;
+  --color-accent-soft: #2c2117;
+  --color-on-accent: #171410;
+  --color-positive: #8fbf9e;
+  --color-positive-soft: #1e2a21;
+  --color-danger: #e6a7a5;
+  --color-danger-soft: #33201f;
+  --color-warning: #e0b98c;
+  --color-warning-soft: #2a241b;
+
+  --shadow-pill: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 28px -14px rgba(0, 0, 0, 0.7);
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3), 0 24px 48px -34px rgba(0, 0, 0, 0.8);
+  --shadow-sheet: 0 -24px 64px -24px rgba(0, 0, 0, 0.8);
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis-weight: none;
+  }
+  ::selection {
+    background: var(--color-tan);
+    color: var(--color-ink-strong);
+  }
+  :focus-visible {
+    outline: 2.5px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  input[type='date'] {
+    min-height: 44px;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sheet-panel {
+  animation: sheet-in 0.18s ease-out;
+}
+.sheet-backdrop {
+  animation: fade-in 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-panel,
+  .sheet-backdrop {
+    animation: none;
+  }
+}
